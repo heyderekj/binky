@@ -113,7 +113,9 @@ public struct MoveLog: Sendable {
 
     /// Lets it run a little over before rewriting, so most sorts only add a few lines.
     private func trimIfNeeded() {
-        let size = (try? fileURL.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
+        // Not URL resource values: those are cached on `fileURL`, so the size would never grow.
+        let attributes = try? FileManager.default.attributesOfItem(atPath: fileURL.path)
+        let size = (attributes?[.size] as? NSNumber)?.intValue ?? 0
         guard size > limit * 40, let data = try? Data(contentsOf: fileURL) else { return }   // no line is shorter
         let lines = data.split(separator: 0x0A)
         guard lines.count > limit + limit / 10 else { return }
