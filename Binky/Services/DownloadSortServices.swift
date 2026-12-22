@@ -303,6 +303,7 @@ final class DownloadsSortOrchestrator {
         let fm = FileManager.default
         var failures = 0
         let attempted = pairs.count
+        var undone: [MoveLog.Move] = []
         for pair in pairs.reversed() {
             guard fm.fileExists(atPath: pair.destination.path) else {
                 failures += 1
@@ -310,10 +311,12 @@ final class DownloadsSortOrchestrator {
             }
             do {
                 try fm.moveItem(at: pair.destination, to: pair.source)
+                undone.append(MoveLog.undo(of: pair))
             } catch {
                 failures += 1
             }
         }
+        MoveLog.shared.append(undone)
         if let outcomeID, outcomeID == lastCompletedSortID, failures == 0, attempted > 0 {
             lastUndoPairs = []
         }
@@ -409,6 +412,7 @@ struct SortOutcomeSheet: View {
             }
             .frame(minHeight: 180, maxHeight: 320)
 
+            slinkySection
             dinkySection
 
             HStack {
@@ -452,6 +456,40 @@ struct SortOutcomeSheet: View {
         }
         .padding(24)
         .frame(minWidth: 520)
+    }
+
+    /// Recovery codes and keys this sort held back in Review.
+    @ViewBuilder
+    private var slinkySection: some View {
+        let held = outcome.entries.compactMap { entry -> URL? in
+            guard entry.secretKind != nil, let path = entry.destinationPath,
+                  FileManager.default.fileExists(atPath: path) else { return nil }
+            return URL(fileURLWithPath: path)
+        }
+        if !held.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Divider()
+                Text(String(localized: "Slinky", comment: "Sort sheet: Slinky handoff section title."))
+                    .font(.subheadline.weight(.semibold))
+                Text(String(localized: "Some of these look secret. They’re waiting in Review.", comment: "Sort sheet: files held back because they look like recovery codes or keys."))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                if SlinkyBridge.isInstalled {
+                    ForEach(held, id: \.path) { url in
+                        Button(String(localized: "Open “\(url.lastPathComponent)” in Slinky", comment: "Sort sheet: handoff button; file name.")) {
+                            let msg = String(localized: "Slinky couldn’t open that. Try reopening it.", comment: "Organizer transient when the Slinky handoff fails.")
+                            SlinkyBridge.open(url) { ok in
+                                guard !ok else { return }
+                                Task { @MainActor in onTransientStatus?(msg) }
+                            }
+                        }
+                    }
+                } else {
+                    Link(String(localized: "Keep these in Slinky ↗", comment: "Sort sheet: marketing link when Slinky isn’t installed."), destination: SlinkyBridge.marketingURL)
+                        .font(.caption)
+                }
+            }
+        }
     }
 
     @ViewBuilder

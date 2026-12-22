@@ -85,11 +85,13 @@ final class FileAgingService {
                     do {
                         try fm.createDirectory(at: destRoot, withIntermediateDirectories: true)
                         try fm.moveItem(at: url, to: dest)
+                        MoveLog.shared.append([MoveLog.Move(date: Date(), from: url.path, to: dest.path)])
                         moves += 1
                     } catch { continue }
                 case .trash:
                     do {
                         try fm.trashItem(at: url, resultingItemURL: nil)
+                        MoveLog.shared.append([MoveLog.Move(date: Date(), from: url.path, to: nil)])
                         moves += 1
                     } catch { continue }
                 }

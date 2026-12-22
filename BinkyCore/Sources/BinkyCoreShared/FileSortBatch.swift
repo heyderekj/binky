@@ -62,9 +62,11 @@ public struct SortBatchEntry: Identifiable, Equatable, Codable, Sendable {
     public let reason: String
     public let matchedRuleName: String?
     public let originHost: String?
+    /// Set when the file waits in Review because it looks like recovery codes or a private key.
+    public let secretKind: SecretKind?
 
     enum CodingKeys: String, CodingKey {
-        case id, sourcePath, destinationPath, category, disposition, reason, matchedRuleName, originHost
+        case id, sourcePath, destinationPath, category, disposition, reason, matchedRuleName, originHost, secretKind
     }
 
     public init(
@@ -75,7 +77,8 @@ public struct SortBatchEntry: Identifiable, Equatable, Codable, Sendable {
         disposition: SortDisposition,
         reason: String,
         matchedRuleName: String?,
-        originHost: String? = nil
+        originHost: String? = nil,
+        secretKind: SecretKind? = nil
     ) {
         self.id = id
         self.sourcePath = sourcePath
@@ -85,6 +88,7 @@ public struct SortBatchEntry: Identifiable, Equatable, Codable, Sendable {
         self.reason = reason
         self.matchedRuleName = matchedRuleName
         self.originHost = originHost
+        self.secretKind = secretKind
     }
 
     public init(from decoder: Decoder) throws {
@@ -97,6 +101,7 @@ public struct SortBatchEntry: Identifiable, Equatable, Codable, Sendable {
         reason = try c.decode(String.self, forKey: .reason)
         matchedRuleName = try c.decodeIfPresent(String.self, forKey: .matchedRuleName)
         originHost = try c.decodeIfPresent(String.self, forKey: .originHost)
+        secretKind = try? c.decodeIfPresent(SecretKind.self, forKey: .secretKind)
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -109,5 +114,6 @@ public struct SortBatchEntry: Identifiable, Equatable, Codable, Sendable {
         try c.encode(reason, forKey: .reason)
         try c.encodeIfPresent(matchedRuleName, forKey: .matchedRuleName)
         try c.encodeIfPresent(originHost, forKey: .originHost)
+        try c.encodeIfPresent(secretKind, forKey: .secretKind)
     }
 }

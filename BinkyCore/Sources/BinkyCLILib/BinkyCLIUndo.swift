@@ -114,6 +114,7 @@ enum BinkyCLIUndoCommand {
         let fm = FileManager.default
         var failures = 0
         let attempted = pairs.count
+        var undone: [MoveLog.Move] = []
         for pair in pairs.reversed() {
             guard fm.fileExists(atPath: pair.destination.path) else {
                 failures += 1
@@ -121,10 +122,12 @@ enum BinkyCLIUndoCommand {
             }
             do {
                 try fm.moveItem(at: pair.destination, to: pair.source)
+                undone.append(MoveLog.undo(of: pair))
             } catch {
                 failures += 1
             }
         }
+        MoveLog.shared.append(undone)
         return UndoMovesSummary(attempted: attempted, failures: failures)
     }
 }

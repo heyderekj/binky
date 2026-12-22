@@ -791,6 +791,13 @@ private struct SortSmartAndPaceTab: View {
                     }
                 }
                 Toggle(String(localized: "Detect receipts and invoices", comment: "Settings."), isOn: $prefs.sortDetectReceiptsEnabled)
+                Toggle(isOn: $prefs.sortHoldSecretsEnabled) {
+                    Text(String(localized: "Hold back recovery codes and private keys", comment: "Settings: secret spotting toggle."))
+                    Text(String(
+                        localized: "They wait in Review, ready to open in Slinky. Binky looks on this Mac and never keeps what’s inside.",
+                        comment: "Settings: secret spotting toggle subtitle."
+                    ))
+                }
                 Text(String(localized: "Receipts use on-device text heuristics. Pauses when Low Power Mode pauses sorting.", comment: "Settings smart sort footer."))
                     .font(.caption)
                     .foregroundStyle(.secondary)

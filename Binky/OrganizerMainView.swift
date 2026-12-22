@@ -1109,7 +1109,7 @@ struct OrganizerMainView: View {
     }
 
     private func clearRecentActivity() {
-        prefs.sessionHistory = []
+        prefs.clearHistory()
         vm.lastSortOutcome = nil
         vm.pendingSortOutcome = nil
     }

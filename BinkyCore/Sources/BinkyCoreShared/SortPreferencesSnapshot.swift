@@ -27,6 +27,8 @@ public struct SortPreferencesSnapshot: Sendable {
     public let sortLooseFoldersDestinationRelative: String
     /// Apple Intelligence names for PDFs and images with generic names (`IMG_2041`, `document (3)`).
     public let sortSmartDocumentNamesEnabled: Bool
+    /// Recovery codes and private keys wait in Review instead of getting filed.
+    public let sortHoldSecretsEnabled: Bool
 
     public init(
         excludeExtensions: Set<String>,
@@ -48,7 +50,8 @@ public struct SortPreferencesSnapshot: Sendable {
         slowMode: Bool,
         sortMoveLooseFoldersEnabled: Bool,
         sortLooseFoldersDestinationRelative: String,
-        sortSmartDocumentNamesEnabled: Bool = false
+        sortSmartDocumentNamesEnabled: Bool = false,
+        sortHoldSecretsEnabled: Bool = true
     ) {
         self.excludeExtensions = excludeExtensions
         self.excludeNameFragments = excludeNameFragments
@@ -70,6 +73,7 @@ public struct SortPreferencesSnapshot: Sendable {
         self.sortMoveLooseFoldersEnabled = sortMoveLooseFoldersEnabled
         self.sortLooseFoldersDestinationRelative = sortLooseFoldersDestinationRelative
         self.sortSmartDocumentNamesEnabled = sortSmartDocumentNamesEnabled
+        self.sortHoldSecretsEnabled = sortHoldSecretsEnabled
     }
 }
 

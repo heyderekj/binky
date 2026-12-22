@@ -48,3 +48,10 @@ struct SessionRecord: Codable, Identifiable {
         try c.encodeIfPresent(batchSummaryData, forKey: .batchSummaryData)
     }
 }
+
+extension SessionRecord {
+    /// The stored sort, when this row has one.
+    var sortOutcome: SortBatchOutcome? {
+        batchSummaryData.flatMap { try? JSONDecoder().decode(SortBatchOutcome.self, from: $0) }
+    }
+}

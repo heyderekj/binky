@@ -24,6 +24,9 @@ Optional: After a sort, use **Send to Dinky** on the summary sheet (or **Watch i
 | Screenshots | Screenshots |
 | Everything else Binky recognizes | Misc |
 | Incomplete downloads / unknown types | Review |
+| Recovery codes & private keys | Review |
+
+Recovery codes and private keys wait in Review instead of getting filed. If you have [Slinky](https://slinkyfiles.com), **Open in Slinky** hands one over. Once it's in Slinky, trash the copy in Review. Binky looks at these files on your Mac and never keeps what's inside. Your own rules still come first, and you can turn this off in **Settings** under **Smart sorting**.
 
 ## Keyboard shortcuts
 
@@ -65,6 +68,7 @@ In **Settings → Appearance**, keep **Show menu bar icon** on for quick access 
 Every sort run is saved in **History** (`App menu → History…`).
 
 - Use **Open Summary…** on a history row to reopen that run's move/review summary.
+- Type in **Where did it go?** to find any file Binky moved, by its old name, new name, folder or the site it came from. It remembers the last 5,000 moves. **Clear** empties it.
 - In a summary sheet, use **Undo moves** to put files from that run back where they were.
 - Use **Last Sort Summary…** (`{{SK_LAST_SORT}}`) to reopen the most recent summary quickly.
 
