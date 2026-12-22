@@ -138,8 +138,9 @@ public struct MoveLog: Sendable {
     public static func trails(from moves: [Move]) -> [Trail] {
         var finished: [Trail] = []
         var byPath: [String: Trail] = [:]
+        var folders = ResolvedFolders()
         for (index, move) in moves.enumerated() {
-            let earlier = byPath.removeValue(forKey: move.from)
+            let earlier = byPath.removeValue(forKey: folders.key(for: move.from))
             let trail = Trail(
                 id: index,
                 originalName: earlier?.originalName ?? (move.from as NSString).lastPathComponent,
@@ -150,7 +151,7 @@ public struct MoveLog: Sendable {
             )
             if let to = move.to {
                 // Something newer in the same spot means the older file is gone from there.
-                if let replaced = byPath.updateValue(trail, forKey: to), replaced.paths.first != trail.paths.first {
+                if let replaced = byPath.updateValue(trail, forKey: folders.key(for: to)), replaced.paths.first != trail.paths.first {
                     finished.append(replaced)
                 }
             } else {
@@ -158,6 +159,31 @@ public struct MoveLog: Sendable {
             }
         }
         return (finished + byPath.values).sorted { $0.id > $1.id }
+    }
+
+    /// One spelling per file. A folder reached through a link (Downloads kept on another drive) can be
+    /// logged by its short path in one move and its real path in the next.
+    private struct ResolvedFolders {
+        private var known: [String: String] = [:]
+
+        mutating func key(for path: String) -> String {
+            let path = path as NSString
+            return (resolved(path.deletingLastPathComponent) as NSString).appendingPathComponent(path.lastPathComponent)
+        }
+
+        /// A folder that's gone is resolved from the closest parent that's still there.
+        private mutating func resolved(_ folder: String) -> String {
+            if let known = known[folder] { return known }
+            let parent = (folder as NSString).deletingLastPathComponent
+            let result: String
+            if parent == folder || FileManager.default.fileExists(atPath: folder) {
+                result = (folder as NSString).resolvingSymlinksInPath
+            } else {
+                result = (resolved(parent) as NSString).appendingPathComponent((folder as NSString).lastPathComponent)
+            }
+            known[folder] = result
+            return result
+        }
     }
 
     /// An undo is one more move, back to where the file came from.

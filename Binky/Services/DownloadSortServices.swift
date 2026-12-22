@@ -475,20 +475,32 @@ struct SortOutcomeSheet: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 if SlinkyBridge.isInstalled {
-                    ForEach(held, id: \.path) { url in
-                        Button(String(localized: "Open “\(url.lastPathComponent)” in Slinky", comment: "Sort sheet: handoff button; file name.")) {
-                            let msg = String(localized: "Slinky couldn’t open that. Try reopening it.", comment: "Organizer transient when the Slinky handoff fails.")
-                            SlinkyBridge.open(url) { ok in
-                                guard !ok else { return }
-                                Task { @MainActor in onTransientStatus?(msg) }
+                    if held.count == 1 {
+                        Button(String(localized: "Open “\(held[0].lastPathComponent)” in Slinky", comment: "Sort sheet: handoff button; file name.")) {
+                            openInSlinky(held[0])
+                        }
+                    } else {
+                        // One menu, however many: a button each would push Close off the screen.
+                        Menu(String(localized: "Open in Slinky", comment: "Review triage: hand a recovery-codes or key file to Slinky.")) {
+                            ForEach(held, id: \.path) { url in
+                                Button(url.lastPathComponent) { openInSlinky(url) }
                             }
                         }
+                        .fixedSize()
                     }
                 } else {
                     Link(String(localized: "Keep these in Slinky ↗", comment: "Sort sheet: marketing link when Slinky isn’t installed."), destination: SlinkyBridge.marketingURL)
                         .font(.caption)
                 }
             }
+        }
+    }
+
+    private func openInSlinky(_ url: URL) {
+        let msg = String(localized: "Slinky couldn’t open that. Try reopening it.", comment: "Organizer transient when the Slinky handoff fails.")
+        SlinkyBridge.open(url) { ok in
+            guard !ok else { return }
+            Task { @MainActor in onTransientStatus?(msg) }
         }
     }
 

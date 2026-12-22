@@ -42,6 +42,25 @@ final class MoveLogTests: XCTestCase {
         XCTAssertEqual(trails.map(\.lastPath), ["/D/Work/a.txt"])
     }
 
+    func testAFolderReachedThroughALinkIsTheSameFolder() throws {
+        let fm = FileManager.default
+        let base = fm.temporaryDirectory.appendingPathComponent("binky-link-\(UUID().uuidString)", isDirectory: true)
+        defer { try? fm.removeItem(at: base) }
+        let real = base.appendingPathComponent("Drive", isDirectory: true).path
+        let link = base.appendingPathComponent("Downloads", isDirectory: true).path
+        try fm.createDirectory(atPath: real + "/Review", withIntermediateDirectories: true)
+        try fm.createSymbolicLink(atPath: link, withDestinationPath: real)
+
+        let trails = MoveLog.trails(from: [
+            move("\(link)/a.pem", "\(link)/Review/a.pem"),
+            move("\(real)/Review/a.pem", "\(link)/Documents/a.pem"),
+            move("\(link)/b.txt", "\(link)/Gone/b.txt"),   // "Gone" was never made
+            move("\(real)/Gone/b.txt", nil),
+        ])
+        XCTAssertEqual(trails.map(\.lastPath), ["\(link)/Gone/b.txt", "\(link)/Documents/a.pem"])
+        XCTAssertTrue(trails[0].endedInTrash)
+    }
+
     func testTrashEndsTheTrail() {
         let trails = MoveLog.trails(from: [move("/D/a.dmg", "/D/Apps/a.dmg"), move("/D/Apps/a.dmg", nil, day: 30)])
         XCTAssertEqual(trails.count, 1)
