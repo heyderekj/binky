@@ -353,9 +353,36 @@
 .bk-suggest .bk-i { font-size: 11px; }
 .bk-tbtns { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 3px; }
 .bk-tbtns .bk-i { font-size: 8px; margin-left: 1px; }
-.bk-tbtns button.bk-btn--prominent { padding: 0 8px; background: var(--bk-accent); color: #fff; } /* beats the .bk button reset */
+.bk-tbtns button.bk-btn--sm { font-size: 11px; font-weight: 500; }
+.bk-tbtns button.bk-btn--bordered { padding: 0 8px; background: color-mix(in srgb, var(--bk-text) 8%, transparent); }
+.bk-tbtns button.bk-btn--danger { color: var(--bk-red); }
+.bk-tbtns button.bk-btn--prominent { font-weight: 600; padding: 0 8px; background: var(--bk-accent); color: #fff; } /* beats the .bk button reset */
 .bk-btn--danger { color: var(--bk-red); }
 .bk-triage__empty { padding: 36px 0; text-align: center; font-size: 12px; color: var(--bk-3); }
+
+/* History: "Where did it go?" over the files Binky moved */
+.bk-history { top: 64px; width: 500px; height: 356px; padding: 0; gap: 0; overflow: hidden; }
+.bk-history__head { flex: none; display: flex; align-items: center; gap: 12px; padding: 14px 20px; }
+.bk-history__head h4 { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; }
+.bk-history__clear { font-size: 10px; color: var(--bk-2); }
+.bk-find { flex: none; display: flex; align-items: center; gap: 7px; height: 30px; margin: 0 20px 12px; padding: 0 10px; border-radius: 8px; background: color-mix(in srgb, var(--bk-text) 5%, transparent); }
+.bk-find:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--bk-accent) 55%, transparent); }
+.bk-find > .bk-i { font-size: 13px; color: var(--bk-2); }
+.bk-find input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 13px; caret-color: var(--bk-accent); -webkit-user-select: text; user-select: text; cursor: text; }
+.bk-find input::placeholder { color: var(--bk-2); opacity: 1; }
+.bk-find button { position: relative; font-size: 14px; color: var(--bk-3); }
+.bk-hlist { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; box-shadow: inset 0 1px 0 var(--bk-sep); padding: 0 20px !important; }
+.bk-hrow { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; }
+.bk-hrow + .bk-hrow { box-shadow: inset 0 1px 0 var(--bk-sep); }
+.bk-hrow__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.bk-hrow__text b { font-size: 12px; font-weight: 500; }
+.bk-hrow__text span { font-size: 10.5px; color: var(--bk-2); }
+.bk-hrow__text small { font-size: 10.5px; color: var(--bk-3); }
+.bk-hrow .bk-link { font-size: 10.5px; font-weight: 400; color: var(--bk-accent); }
+.bk-hrow__aside { font-size: 10.5px; color: var(--bk-2); }
+.bk-history__none { flex: 1; display: grid; place-content: center; justify-items: center; gap: 6px; box-shadow: inset 0 1px 0 var(--bk-sep); }
+.bk-history__none p { font-size: 12px; color: var(--bk-2); }
+.bk-history__none small { font-size: 10.5px; color: var(--bk-3); }
 
 /* ---------- Watch status in the organizer: pause and resume ---------- */
 .bk-watch.is-watching .bk-dot { background: var(--bk-green); box-shadow: 0 0 4px color-mix(in srgb, var(--bk-green) 55%, transparent); }
@@ -425,6 +452,8 @@
   .bk-sheet { width: calc(100% - 28px); }
   .bk-triage { top: 24px; padding: 18px; }
   .bk-triage__head h4 { font-size: 15px; }
+  .bk-history { top: 44px; }
+  .bk-history__head .bk-link { display: none; }
   .bk-habit { flex-wrap: wrap; row-gap: 8px; }
   .bk-habit__text { flex-basis: calc(100% - 28px); }
   .bk-habit .bk-btn { margin-left: 27px; }
@@ -436,7 +465,8 @@
 
 /* ---------- Touch: the few live controls get a finger-sized hit area (nothing changes visually) ---------- */
 @media (pointer: coarse) {
-  .bk-switch::after, .bk-watch__btn::after, .bk-tbtns button::after, .bk-habit__no::after { content: ''; position: absolute; inset: -12px -6px; }
+  .bk-find input { font-size: 16px; } /* smaller makes iOS zoom the page on focus */
+  .bk-switch::after, .bk-watch__btn::after, .bk-tbtns button::after, .bk-habit__no::after, .bk-find button::after { content: ''; position: absolute; inset: -12px -6px; }
   .bk-watch__btn, .bk-tbtns button, .bk-habit__no { position: relative; }
   .bk-replay { height: 40px; padding: 0 16px; }
 }

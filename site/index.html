@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="/family-menubar.css?v=8d81144a" />
   <link rel="stylesheet" href="/site-tabs.css?v=1590a16d" />
-  <link rel="stylesheet" href="/app-ui.css" />
+  <link rel="stylesheet" href="/app-ui.css?v=1.8" />
   <!-- Faster hop to sibling product site (dns + connection + idle document prefetch). -->
   <link rel="dns-prefetch" href="https://dinkyfiles.com/" />
   <link rel="preconnect" href="https://dinkyfiles.com/" crossorigin />
@@ -41,7 +41,7 @@
     "name": "Binky",
     "operatingSystem": "macOS",
     "applicationCategory": "UtilitiesApplication",
-    "description": "Keeps Downloads tidy: Quick Sort for one-shot sweeps plus Routines for named always-on watchers; stable-file detection, source-aware routing, plain-English rule building, receipt detection, duplicate hashing, smart screenshot names, optional Apple Intelligence smart names for PDFs and photos and folder suggestions in Review, Siri and Shortcuts actions, optional stale-file aging, daily digest and optional weekly reminder with shareable digest card (PNG) from history, sorted folders for Images PDFs Media Documents Archives Apps Screenshots Misc, optional Finder tags, sort preview, Review for unknowns, history with undo where possible. Menu bar mode. Native SwiftUI.",
+    "description": "Keeps Downloads tidy: Quick Sort for one-shot sweeps plus Routines for named always-on watchers; stable-file detection, source-aware routing, plain-English rule building, receipt detection, duplicate hashing, smart screenshot names, optional Apple Intelligence smart names for PDFs and photos and folder suggestions in Review, Siri and Shortcuts actions, optional stale-file aging, daily digest and optional weekly reminder with shareable digest card (PNG) from history, sorted folders for Images PDFs Media Documents Archives Apps Screenshots Misc, optional Finder tags, sort preview, Review for unknowns, recovery codes and private keys held in Review, history with undo where possible and a search for where files went. Menu bar mode. Native SwiftUI.",
     "url": "https://binkyfiles.com",
     "downloadUrl": "https://github.com/heyderekj/binky/releases/download/v1.8.0/Binky-1.8.0.dmg",
     "softwareVersion": "1.8.0",
@@ -523,7 +523,7 @@
     @media (max-width: 760px) { .faq-grid { grid-template-columns: 1fr; } }
 
     /* Links inside copy: quiet underline, ink on hover */
-    footer a, .faq-a a, .cmp-footnote a, .data-blurb a, .ss-card-hero-text a, .reviews-sub a, .review-handle a, .review-source,
+    footer a, .faq-a a, .e-list a, .cmp-footnote a, .data-blurb a, .ss-card-hero-text a, .reviews-sub a, .review-handle a, .review-source,
     .install-fallback a, .install-homebrew-note a {
       color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
       text-decoration-color: color-mix(in oklch, currentColor 45%, transparent);
@@ -793,6 +793,9 @@
     <symbol id="sf-photos" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5.6 6.6 16.4 4.4a1.8 1.8 0 0 1 2.1 1.4l.3 1.6"/><rect x="3.2" y="8.6" width="17.6" height="12" rx="2"/><path d="m5.4 18.6 4.4-4.6 3 3 2-2 3.8 3.6"/><circle cx="15.4" cy="11.8" r="1.3"/></g></symbol>
     <symbol id="sf-play-rect" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4.6 4.5h14.8a2.6 2.6 0 0 1 2.6 2.6v9.8a2.6 2.6 0 0 1-2.6 2.6H4.6A2.6 2.6 0 0 1 2 16.9V7.1a2.6 2.6 0 0 1 2.6-2.6Zm5.2 4.2v6.6l5.6-3.3Z"/></symbol>
     <symbol id="sf-doc-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 2.4h6.6v5.2c0 1 .8 1.8 1.8 1.8h5v10.2a2 2 0 0 1-2 2H6.6a2 2 0 0 1-2-2V4.4a2 2 0 0 1 2-2Zm8 .5 5 5h-4.4a.6.6 0 0 1-.6-.6Z"/></symbol>
+    <symbol id="sf-magnify" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.2" cy="10.2" r="6.4"/><path d="m15 15 5.4 5.4"/></g></symbol>
+    <symbol id="sf-xmark-fill" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m8.6 8.6 6.8 6.8m0-6.8-6.8 6.8" stroke="var(--bk-paper, #fff)" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="sf-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.2" r="4.9"/><path d="M12 12.1v9.2l2.6-2-1.4-1.6 1.6-1.8-1.6-1.6"/></g><circle cx="12" cy="6" r="1.2" fill="currentColor"/></symbol>
     <symbol id="sf-xmark-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="currentColor" opacity=".16"/><path d="m8.5 8.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
     <symbol id="sf-leaf" viewBox="0 0 24 24"><path fill="currentColor" d="M20.4 3.6c-9.4-.6-15.6 3.4-15.6 10 0 1.4.4 2.7 1 3.7-.8.8-1.5 1.8-2 2.8a.8.8 0 0 0 1.4.7c1.7-3.6 5.3-6.4 9.2-7.6a.6.6 0 0 0-.3-1.1c-3 .7-5.6 2.3-7.6 4.4a5 5 0 0 1-.2-1.4c0-1 .3-2 .8-2.9 2.4.6 5.3-.5 7.4-2.3.6 1.8.4 4.6-1.9 6.9-2.2 2.2-5.4 2.6-7.2 1.8 1.3 1.6 3.3 2.4 5.6 2.4 6.2 0 9.8-6.2 9.4-17.4Z"/></symbol>
     <symbol id="sf-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6.2 10.2a5.8 5.8 0 0 1 11.6 0v4.2l1.8 2.6H4.4l1.8-2.6Z"/><path d="M10 19.6a2.1 2.1 0 0 0 4 0"/></g></symbol>
@@ -835,7 +838,7 @@
   <script src="/family-dock.js?v=0df45895" defer></script>
   <script src="/family-ask.js?v=4f426407" defer></script>
   <script src="/family-menubar.js?v=53df9770" defer></script>
-  <script src="/app-ui.js" defer></script>
+  <script src="/app-ui.js?v=1.8" defer></script>
   <nav class="nav float-glass is-tucked" aria-label="Binky">
     <a class="nav__home" href="#top"><img src="/app-icon.webp" alt="" width="26" height="26" /><span class="nav__home-name">Binky</span></a>
     <a class="nav__link" href="#features">Features</a>
@@ -972,7 +975,7 @@
       <div class="ss-card ss-card-feature">
             <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 2.25a.75.75 0 0 1 .75.75v.54l1.838-.46a9.75 9.75 0 0 1 6.725.738l.108.054A8.25 8.25 0 0 0 18 4.524l3.11-.732a.75.75 0 0 1 .917.81 47.784 47.784 0 0 0 .005 10.337.75.75 0 0 1-.574.812l-3.114.733a9.75 9.75 0 0 1-6.594-.77l-.108-.054a8.25 8.25 0 0 0-5.69-.625l-2.202.55V21a.75.75 0 0 1-1.5 0V3A.75.75 0 0 1 3 2.25Z" clip-rule="evenodd"/></svg>
             <h3>Review folder</h3>
-            <p>Unknowns land here first — nothing sketchy silently disappears. Activity and history spell out messy origins.</p>
+            <p>Unknowns land here first — nothing sketchy silently disappears. Recovery codes and keys wait here too.</p>
       </div>
       <div class="ss-card ss-card-feature">
             <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1285,6 +1288,7 @@
         <h2 class="g-title">Know where it goes<br />before it moves.</h2>
         <ul class="e-list">
           <li><svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 2.25a.75.75 0 0 1 .75.75v.54l1.838-.46a9.75 9.75 0 0 1 6.725.738l.108.054A8.25 8.25 0 0 0 18 4.524l3.11-.732a.75.75 0 0 1 .917.81 47.784 47.784 0 0 0 .005 10.337.75.75 0 0 1-.574.812l-3.114.733a9.75 9.75 0 0 1-6.594-.77l-.108-.054a8.25 8.25 0 0 0-5.69-.625l-2.202.55V21a.75.75 0 0 1-1.5 0V3A.75.75 0 0 1 3 2.25Z" clip-rule="evenodd"/></svg><div><h3>Review suggestions</h3><p>Apple Intelligence suggests a folder for each file in Review. One click moves it. When the same site keeps landing in one folder, Binky offers a rule.</p></div></li>
+          <li><svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M15.75 1.5a6.75 6.75 0 0 0-6.651 7.906c.067.39-.032.717-.221.906l-6.5 6.499a3 3 0 0 0-.878 2.121v2.818c0 .414.336.75.75.75H6a.75.75 0 0 0 .75-.75v-1.5h1.5A.75.75 0 0 0 9 19.5V18h1.5a.75.75 0 0 0 .53-.22l2.658-2.658c.19-.189.517-.288.906-.22A6.75 6.75 0 1 0 15.75 1.5Zm0 3a.75.75 0 0 0 0 1.5A2.25 2.25 0 0 1 18 8.25a.75.75 0 0 0 1.5 0 3.75 3.75 0 0 0-3.75-3.75Z" clip-rule="evenodd"/></svg><div><h3>Secrets wait in Review</h3><p>Recovery codes and private keys don’t get filed under Documents. They wait in Review, with a button to open them in <a href="https://slinkyfiles.com" target="_blank" rel="noopener">Slinky</a>.</p></div></li>
           <li><svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 5.25c1.213 0 2.415.046 3.605.135a3.256 3.256 0 0 1 3.01 3.01c.044.583.077 1.17.1 1.759L17.03 8.47a.75.75 0 1 0-1.06 1.06l3 3a.75.75 0 0 0 1.06 0l3-3a.75.75 0 0 0-1.06-1.06l-1.752 1.751c-.023-.65-.06-1.296-.108-1.939a4.756 4.756 0 0 0-4.392-4.392 49.422 49.422 0 0 0-7.436 0A4.756 4.756 0 0 0 3.89 8.282c-.017.224-.033.447-.046.672a.75.75 0 1 0 1.497.092c.013-.217.028-.434.044-.651a3.256 3.256 0 0 1 3.01-3.01c1.19-.09 2.392-.135 3.605-.135Zm-6.97 6.22a.75.75 0 0 0-1.06 0l-3 3a.75.75 0 1 0 1.06 1.06l1.752-1.751c.023.65.06 1.296.108 1.939a4.756 4.756 0 0 0 4.392 4.392 49.413 49.413 0 0 0 7.436 0 4.756 4.756 0 0 0 4.392-4.392c.017-.223.032-.447.046-.672a.75.75 0 0 0-1.497-.092c-.013.217-.028.434-.044.651a3.256 3.256 0 0 1-3.01 3.01 47.953 47.953 0 0 1-7.21 0 3.256 3.256 0 0 1-3.01-3.01 47.759 47.759 0 0 1-.1-1.759L6.97 15.53a.75.75 0 0 0 1.06-1.06l-3-3Z" clip-rule="evenodd"/></svg><div><h3>Source-aware routing</h3><p>Routes files by where they came from. A Dribbble download goes to Design. A bank email attachment goes to Finance. Done before you touch it.</p></div></li>
           <li><svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z" clip-rule="evenodd"/></svg><div><h3>Describe a rule</h3><p>Speak loosely, then check what Binky heard before the rule snaps in. With Apple Intelligence on, the on-device model fills in the rule.</p></div></li>
           <li><svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" clip-rule="evenodd"/></svg><div><h3>Sort preview</h3><p>A dry run in Settings shows where each file would land. Nothing moves until you sort.</p></div></li>
@@ -1294,7 +1298,7 @@
         <div class="desktop__stage">
           <div class="bk-fit">
             <!-- The Review sheet over the organizer (ReviewFolderTriageSheet.swift): a suggested folder per file, and a habit that could be a rule -->
-            <div class="bk bk-scene bk-scale" role="group" aria-label="Binky's Review sheet: a suggested folder for each file with a one-click Move button, and an offer to turn a habit into a rule. Move a file, or dismiss the offer, to try it." data-bk-triage>
+            <div class="bk bk-scene bk-scale" role="group" aria-label="Binky's Review sheet: a suggested folder for each file with a one-click Move button, recovery codes held back with an Open in Slinky button, and an offer to turn a habit into a rule. Move a file, trash the codes, or dismiss the offer, to try it." data-bk-triage>
               <div class="bk-win bk-org bk-behind is-done" aria-hidden="true">
                 <aside class="bk-side bk-glass">
                   <div class="bk-side__bar"><span class="bk-lights"><i></i><i></i><i></i></span><svg class="bk-i bk-side__toggle"><use href="#sf-sidebar"/></svg></div>
@@ -1351,17 +1355,97 @@
                       <span class="bk-tbtns"><button class="bk-btn bk-btn--prominent bk-btn--sm" type="button" data-triage-move>Move to Taxes</button><span class="bk-btn bk-btn--bordered bk-btn--sm" aria-hidden="true">Move to…<svg class="bk-i"><use href="#sf-chev-down"/></svg></span><span class="bk-btn bk-btn--bordered bk-btn--sm" aria-hidden="true">Make a rule…</span><span class="bk-btn bk-btn--bordered bk-btn--sm bk-btn--danger" aria-hidden="true">Trash</span></span>
                     </li>
                     <li class="bk-trow" data-triage-row>
+                      <b>github-recovery-codes.txt</b><small>From github.com.</small>
+                      <span class="bk-suggest"><svg class="bk-i" aria-hidden="true"><use href="#sf-key"/></svg>Looks like recovery codes.</span>
+                      <small>Once it’s in Slinky, trash this copy.</small>
+                      <span class="bk-tbtns"><span class="bk-btn bk-btn--prominent bk-btn--sm" aria-hidden="true">Open in Slinky</span><span class="bk-btn bk-btn--bordered bk-btn--sm" aria-hidden="true">Move to…<svg class="bk-i"><use href="#sf-chev-down"/></svg></span><span class="bk-btn bk-btn--bordered bk-btn--sm" aria-hidden="true">Make a rule…</span><button class="bk-btn bk-btn--bordered bk-btn--sm bk-btn--danger" type="button" data-triage-move>Trash</button></span>
+                    </li>
+                    <li class="bk-trow" data-triage-row>
                       <b>brand-kit-v3.zip</b><small>From dribbble.com.</small>
                       <span class="bk-suggest"><svg class="bk-i" aria-hidden="true"><use href="#sf-sparkles"/></svg>Looks like design assets → Design/Assets</span>
                       <span class="bk-tbtns"><button class="bk-btn bk-btn--prominent bk-btn--sm" type="button" data-triage-move>Move to Assets</button><span class="bk-btn bk-btn--bordered bk-btn--sm" aria-hidden="true">Move to…<svg class="bk-i"><use href="#sf-chev-down"/></svg></span><span class="bk-btn bk-btn--bordered bk-btn--sm" aria-hidden="true">Make a rule…</span><span class="bk-btn bk-btn--bordered bk-btn--sm bk-btn--danger" aria-hidden="true">Trash</span></span>
                     </li>
-                    <li class="bk-trow" data-triage-row>
-                      <b>document (3).pdf</b><small>From mail.google.com.</small>
-                      <span class="bk-suggest"><svg class="bk-i" aria-hidden="true"><use href="#sf-sparkles"/></svg>Looks like a lease → Home/Lease</span>
-                      <span class="bk-tbtns"><button class="bk-btn bk-btn--prominent bk-btn--sm" type="button" data-triage-move>Move to Lease</button><span class="bk-btn bk-btn--bordered bk-btn--sm" aria-hidden="true">Move to…<svg class="bk-i"><use href="#sf-chev-down"/></svg></span><span class="bk-btn bk-btn--bordered bk-btn--sm" aria-hidden="true">Make a rule…</span><span class="bk-btn bk-btn--bordered bk-btn--sm bk-btn--danger" aria-hidden="true">Trash</span></span>
-                    </li>
                 </ul>
                 <p class="bk-triage__empty" data-triage-empty hidden>Nothing in Review. Binky’s on top of it.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature row: History's search, as an editorial list beside the History sheet, desktop on the right -->
+    <div class="g-row e-row">
+      <div class="g-copy">
+        <p class="eyebrow">History</p>
+        <h2 class="g-title">Where did it go?<br />Binky knows.</h2>
+        <ul class="e-list">
+          <li><svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" clip-rule="evenodd"/></svg><div><h3>Find any file it moved</h3><p>Search by the old name, the new one, the folder, or the site it came from. See where it is now, then show it in Finder.</p></div></li>
+          <li><svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z" clip-rule="evenodd"/></svg><div><h3>Keeps up with you</h3><p>File it from Review, undo the sort, or trash it. Binky follows along, and remembers the last 5,000 moves.</p></div></li>
+          <li><svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd"/></svg><div><h3>Names and places only</h3><p>The list stays on your Mac and never holds what’s inside a file. Clear empties it.</p></div></li>
+        </ul>
+      </div>
+      <div class="desktop g-desk">
+        <div class="desktop__stage">
+          <div class="bk-fit">
+            <!-- The History sheet over the organizer (HistorySheet.swift): type to find a file Binky moved -->
+            <div class="bk bk-scene bk-scale" role="group" aria-label="Binky's History sheet with six sample files. Type a name, a folder or a site to see where a file went." data-bk-find>
+              <div class="bk-win bk-org bk-behind is-done" aria-hidden="true">
+                <aside class="bk-side bk-glass">
+                  <div class="bk-side__bar"><span class="bk-lights"><i></i><i></i><i></i></span><svg class="bk-i bk-side__toggle"><use href="#sf-sidebar"/></svg></div>
+                  <div class="bk-side__scroll">
+                    <div class="bk-card">
+                      <div class="bk-head"><svg class="bk-i"><use href="#sf-bolt"/></svg>Quick Sort</div>
+                      <div class="bk-cap">Sort this folder:</div>
+                      <div class="bk-well"><svg class="bk-well__icon"><use href="#bk-folder-dl"/></svg><div class="bk-well__text"><b>Downloads</b><span>~/Downloads</span></div><span class="bk-link">Choose Folder…</span></div>
+                      <span class="bk-btn bk-btn--prominent bk-btn--block">Sort Now</span>
+                      <div class="bk-latest">
+                        <div class="bk-cap">Latest run</div>
+                        <div class="bk-latest__row"><div><b>10/17/26, 9:41 AM</b><small>archives, documents, pdf, review</small></div><span>12 files</span></div>
+                      </div>
+                    </div>
+                    <div class="bk-card">
+                      <div class="bk-head"><svg class="bk-i"><use href="#sf-repeat"/></svg>Routines<span class="bk-head__aside">2 of 2 on</span></div>
+                      <div class="bk-watch is-watching"><span class="bk-dot bk-dot--glow"></span><b>Watching 2 folders</b><span class="bk-mid">·</span><span class="bk-sub">Sort my D…nstall DMGs</span><svg class="bk-i"><use href="#sf-pause-circle"/></svg></div>
+                    </div>
+                  </div>
+                  <div class="bk-sfoot"><span class="bk-sfoot__new"><svg class="bk-i"><use href="#sf-plus-circle"/></svg>New Routine</span><svg class="bk-i"><use href="#sf-clock-arrow"/></svg><svg class="bk-i"><use href="#sf-gear"/></svg></div>
+                </aside>
+                <div class="bk-main">
+                  <div class="bk-tb"><span class="bk-lights bk-lights--narrow"><i></i><i></i><i></i></span><span class="bk-tb__title">Binky</span><span class="bk-tb__btn"><svg class="bk-i"><use href="#sf-folder-q"/></svg><span class="bk-badge">3</span></span></div>
+                  <div class="bk-calm"><svg class="bk-i"><use href="#sf-desktop"/></svg><div class="bk-calm__text"><b>Desktop also loud?</b><span>Same pacifier, different crib.</span></div><span class="bk-btn bk-btn--prominent bk-btn--sm">Calm my Desktop…</span><span class="bk-plainlink">Dismiss</span></div>
+                  <div class="bk-hr"></div>
+                  <div class="bk-area">
+                    <div class="bk-activity">
+                      <div class="bk-activity__head"><b>Recent activity</b><span>Clear</span></div>
+                      <div class="bk-arow">
+                        <div class="bk-arow__main">
+                          <div class="bk-arow__when">Oct 17, 2026 at 9:41 AM</div>
+                          <div class="bk-arow__sum">9 moved · 0 kept · 0 skipped · 3 review</div>
+                          <div class="bk-chips"><span class="bk-chip">1 receipt filed</span><span class="bk-chip">3 in review</span></div>
+                        </div>
+                        <div class="bk-arow__acts"><span class="bk-btn bk-btn--prominent bk-btn--sm">Open Summary…</span><span class="bk-plainlink">Show in Finder</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="bk-sheet bk-history">
+                <div class="bk-history__head"><h4>History</h4><span class="bk-link" aria-hidden="true">This week’s digest card…</span><span class="bk-history__clear" aria-hidden="true">Clear</span><span class="bk-btn bk-btn--prominent" aria-hidden="true">Done</span></div>
+                <div class="bk-find"><svg class="bk-i" aria-hidden="true"><use href="#sf-magnify"/></svg><input type="text" value="document (3)" placeholder="Where did it go?" aria-label="Where did it go? Try taxes, github or budget" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" data-find-input /><button type="button" aria-label="Clear search" data-find-clear><svg class="bk-i" aria-hidden="true"><use href="#sf-xmark-fill"/></svg></button></div>
+                <ul class="bk-hlist" data-find-log hidden>
+                  <li class="bk-hrow"><div class="bk-hrow__text"><b>Oct 17, 2026 at 9:41 AM</b><small>archives, documents, pdf, review</small><span>9 sorted · 1 receipt filed · 3 in review</span><span class="bk-link">Open Summary…</span></div><small class="bk-hrow__aside">12 files</small></li>
+                  <li class="bk-hrow"><div class="bk-hrow__text"><b>Oct 16, 2026 at 4:20 PM</b><small>archives, images, screenshots</small><span>31 sorted · 2 already had</span><span class="bk-link">Open Summary…</span></div><small class="bk-hrow__aside">33 files</small></li>
+                </ul>
+                <ul class="bk-hlist" data-find-list>
+                  <li class="bk-hrow" data-find-row data-find="lease renewal.pdf document (3).pdf pdfs mail.google.com"><div class="bk-hrow__text"><b>Lease renewal.pdf</b><span>Arrived as “document (3).pdf”.</span><span>In ~/Downloads/PDFs.</span><small>Oct 17, 2026 at 9:41 AM · from mail.google.com</small></div><span class="bk-btn bk-btn--tinted bk-btn--sm" aria-hidden="true">Show in Finder</span></li>
+                  <li class="bk-hrow" data-find-row data-find="1099-int-2025.pdf taxes chase.com" hidden><div class="bk-hrow__text"><b>1099-INT-2025.pdf</b><span>In ~/Downloads/Finance/Taxes.</span><small>Oct 17, 2026 at 9:41 AM · from chase.com</small></div><span class="bk-btn bk-btn--tinted bk-btn--sm" aria-hidden="true">Show in Finder</span></li>
+                  <li class="bk-hrow" data-find-row data-find="brand-kit-v3.zip assets dribbble.com" hidden><div class="bk-hrow__text"><b>brand-kit-v3.zip</b><span>In ~/Downloads/Design/Assets.</span><small>Oct 16, 2026 at 4:20 PM · from dribbble.com</small></div><span class="bk-btn bk-btn--tinted bk-btn--sm" aria-hidden="true">Show in Finder</span></li>
+                  <li class="bk-hrow" data-find-row data-find="checkout page.png screenshot 2026-10-15 at 2.08.11 pm.png screenshots" hidden><div class="bk-hrow__text"><b>Checkout page.png</b><span>Arrived as “Screenshot 2026-10-15 at 2.08.11 PM.png”.</span><span>In ~/Downloads/Screenshots.</span><small>Oct 15, 2026 at 2:08 PM</small></div><span class="bk-btn bk-btn--tinted bk-btn--sm" aria-hidden="true">Show in Finder</span></li>
+                  <li class="bk-hrow" data-find-row data-find="budget-2026.xlsx downloads" hidden><div class="bk-hrow__text"><b>budget-2026.xlsx</b><span>Back in ~/Downloads.</span><small>Oct 14, 2026 at 11:02 AM</small></div><span class="bk-btn bk-btn--tinted bk-btn--sm" aria-hidden="true">Show in Finder</span></li>
+                  <li class="bk-hrow" data-find-row data-find="old-installer.dmg github.com" hidden><div class="bk-hrow__text"><b>old-installer.dmg</b><span>Went to the Trash.</span><small>Oct 12, 2026 at 8:30 AM · from github.com</small></div></li>
+                </ul>
+                <div class="bk-history__none" data-find-none role="status" hidden><p>No sign of it.</p><small>Binky only knows the files it moved.</small></div>
               </div>
             </div>
           </div>
@@ -1489,7 +1573,7 @@
   <section class="get wrap" aria-labelledby="get-heading">
     <div class="get__strip">
       <img src="/app-icon.webp" alt="" width="64" height="64" />
-      <div class="get__copy"><h2 id="get-heading">Give it to Binky.</h2><p>Free, about 13 MB, and your files stay on your Mac.</p></div>
+      <div class="get__copy"><h2 id="get-heading">Give it to Binky.</h2><p>Free, an 8 MB download, and your files stay on your Mac.</p></div>
       <div class="get__act">
         <a class="btn btn-primary" href="https://github.com/heyderekj/binky/releases/download/v1.8.0/Binky-1.8.0.dmg" onclick="window.fathom&&window.fathom.trackEvent('Download macOS mid'); var im=document.getElementById('install-modal'); im.classList.remove('install-modal--help'); im.classList.add('open')">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
@@ -1604,7 +1688,7 @@
                   <svg class="cmp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.378 1.602a.75.75 0 0 0-.756 0L3 6.632l9 5.25 9-5.25-8.622-5.03ZM21.75 7.93l-9 5.25v9l8.628-5.032a.75.75 0 0 0 .372-.648V7.93ZM11.25 22.18v-9l-9-5.25v8.57a.75.75 0 0 0 .372.648l8.628 5.033Z"/></svg>
                   App size
                 </div></td>
-                <td class="cmp-binky"><span class="cmp-dim">13 MB</span></td>
+                <td class="cmp-binky"><span class="cmp-dim">8 MB download, 26 MB installed</span></td>
                 <td data-row="appsize"></td>
               </tr>
             </tbody>
@@ -1676,6 +1760,10 @@
 
       <details class="faq-item faq-more" id="faq-what-file-types-go-in-which-destination"><summary class="faq-q">What file types go in which destination?</summary><p class="faq-a">Images (jpg, png, gif, webp, svg, heic…), PDFs, Media (mp4, mov, mp3, m4a…), Documents (doc, txt, md, xls…), Archives (zip, rar, 7z, tar…), Apps (dmg, pkg, app), Screenshots (matched by name pattern), Misc (everything else). Unknowns or ambiguous types go to Review.</p></details>
 
+      <details class="faq-item faq-more" id="faq-recovery-codes"><summary class="faq-q">What does Binky do with recovery codes and private keys?</summary><p class="faq-a">It leaves them in Review instead of filing them under Documents. That covers recovery and backup code files, <code>.p8</code>, <code>.pem</code> and <code>.key</code> private keys, and Google service-account keys. If you have <a href="https://slinkyfiles.com" target="_blank" rel="noopener">Slinky</a>, one click opens a file there. Binky checks on your Mac, never keeps what&apos;s inside, and sends nothing on its own. A rule you wrote still wins, and you can turn this off in Settings under Smart sorting. <code>.env</code> files are sorted like any other.</p></details>
+
+      <details class="faq-item faq-more" id="faq-where-did-it-go"><summary class="faq-q">How do I find a file Binky moved?</summary><p class="faq-a">Open History and type in &ldquo;Where did it go?&rdquo; Search by the old name, the new name, the folder, or the site it came from. It follows a file through Review, undo and the Trash, and remembers the last 5,000 moves. Once you move or rename a file yourself in Finder, Binky can only say where it last saw it.</p></details>
+
       <details class="faq-item faq-more" id="faq-what-about-watching-downloads-or-synced-folders"><summary class="faq-q">What about watching Downloads or synced folders?</summary><p class="faq-a">Binky watches the folder you pick (Downloads by default). For Dropbox, Drive, iCloud, etc., it reacts after the sync client finishes laying bytes on disk — same idea as catching a fussy saver.</p></details>
 
       <details class="faq-item faq-more" id="faq-can-i-set-custom-routing-rules"><summary class="faq-q">Can I set custom routing rules?</summary><p class="faq-a">Yep — names, extensions, kinds, sizes, sheltered Finder tags, download origins, OCR hints, or what a file looks like (a screenshot, a photo, a scanned page, a ticket or pass) — then reroute, rename, tag, unpack archives, install DMGs quietly, trash when you swear it&apos;s junk.</p></details>
@@ -1688,7 +1776,7 @@
 
       <details class="faq-item faq-more" id="faq-who-made-this-and-why"><summary class="faq-q">Who made this and why?</summary><p class="faq-a"><a href="https://heyderekj.com" target="_blank" rel="noopener">Derek Castelli</a> builds client sites in Figma and Webflow. He wanted a Downloads workflow that behaved without acting sneaky.</p></details>
     </div>
-    <button type="button" class="faq-all" data-faq-all>Show all 16 questions</button>
+    <button type="button" class="faq-all" data-faq-all>Show all 18 questions</button>
 
   </section>
 
