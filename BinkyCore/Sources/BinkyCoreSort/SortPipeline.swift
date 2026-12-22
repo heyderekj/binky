@@ -1135,6 +1135,9 @@ public enum SortWork {
                 return SortIndexedFileResult(rows: rows, tagWriteFailures: tagWriteFailures)
             }
 
+            // A rule the person wrote always wins. Otherwise recovery codes and keys wait in Review.
+            let secretKind = matchedRule == nil && snapshot.sortHoldSecretsEnabled ? SecretSpotter.kind(of: standardized) : nil
+
             let useReceiptAutoRoute =
                 matchedRule == nil
                 && snapshot.sortDetectReceiptsEnabled
@@ -1190,7 +1193,7 @@ public enum SortWork {
                 ruleName = nil
                 naturalCategoryForTags = .receipts
             } else {
-                category = taxonomyCategory
+                category = secretKind == nil ? taxonomyCategory : .review
                 destinationDir = StarterDestinations.directory(for: category, root: inboxRoot)
                 preferredFilename = standardized.lastPathComponent
                 if category == .screenshots, snapshot.sortSmartScreenshotNamesEnabled, isImageFile,
@@ -1211,7 +1214,7 @@ public enum SortWork {
                     preferredFilename = smart
                 }
                 ruleName = nil
-                naturalCategoryForTags = taxonomyCategory
+                naturalCategoryForTags = category
             }
 
             emitFileStarted(categoryForAnimation: category)
@@ -1362,7 +1365,8 @@ public enum SortWork {
                     disposition: .moved,
                     reason: localizedMoveReasonForSort(matchedRuleName: ruleName, destinationDir: destinationDir, inboxRoot: inboxRoot),
                     matchedRuleName: ruleName,
-                    originHost: originHost
+                    originHost: originHost,
+                    secretKind: secretKind
                 ))
 
             } catch {

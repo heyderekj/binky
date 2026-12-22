@@ -160,6 +160,9 @@ public enum SortPreviewPlanner {
             let matchedRule = SortRulesEvaluator.firstMatchingRule(in: activeRules, signals: signals, content: contentInput, fileTags: fileTags)
             let originHost = signals.originHosts.first
 
+            // A rule the person wrote always wins. Otherwise recovery codes and keys wait in Review.
+            let secretKind = matchedRule == nil && snapshot.sortHoldSecretsEnabled ? SecretSpotter.kind(of: standardized) : nil
+
             let useReceiptAutoRoute =
                 matchedRule == nil
                 && snapshot.sortDetectReceiptsEnabled
@@ -172,7 +175,7 @@ public enum SortPreviewPlanner {
                 } else if useReceiptAutoRoute {
                     .receipts
                 } else {
-                    taxonomyCategory
+                    secretKind == nil ? taxonomyCategory : .review
                 }
 
             if let rule = matchedRule, rule.matchAction == .moveToTrash {
@@ -256,7 +259,7 @@ public enum SortPreviewPlanner {
                 let amt = inspection.amountSlug ?? "0.00"
                 preferredFilename = "\(vendorFolder) — \(dateStr) — \(amt).\(ext)"
             } else {
-                category = taxonomyCategory
+                category = secretKind == nil ? taxonomyCategory : .review
                 destinationDir = StarterDestinations.directory(for: category, root: inboxRoot)
                 preferredFilename = standardized.lastPathComponent
                 if category == .screenshots, snapshot.sortSmartScreenshotNamesEnabled, isImageFile,
@@ -388,6 +391,8 @@ public enum SortPreviewPlanner {
                 }
             } else if useReceiptAutoRoute {
                 whyLineResolved = String(localized: "Looks like a receipt.", comment: "Preview why: receipt heuristic.")
+            } else if let secretKind {
+                whyLineResolved = secretKind.looksLikeLine
             } else if let host = originHost, !host.isEmpty {
                 whyLineResolved = String.localizedStringWithFormat(
                     String(localized: "By file type · from %@.", comment: "Preview why: taxonomy + host."),

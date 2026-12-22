@@ -33,6 +33,7 @@
 		BMBC0020000000000000001 /* BinkyMenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BMBC0010000000000000001 /* BinkyMenuBarController.swift */; };
 		DST00009900000000000001 /* DownloadSortServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = DST10009900000000000001 /* DownloadSortServices.swift */; };
 		DNKBLD1000010000000001 /* DinkyBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = DNKBRG1000010000000001 /* DinkyBridge.swift */; };
+		SLKBLD1000010000000001 /* SlinkyBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = SLKBRG1000010000000001 /* SlinkyBridge.swift */; };
 		NTEXP002000000000000001 /* NewTagExpiry.swift in Sources */ = {isa = PBXBuildFile; fileRef = NTEXP102000000000000001 /* NewTagExpiry.swift */; };
 		SPSH0020000000000000001 /* SortPreviewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = SPSH0010000000000000001 /* SortPreviewSheet.swift */; };
 		FW000001000000000000001 /* FolderWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = FW100001000000000000001 /* FolderWatcher.swift */; };
@@ -60,6 +61,8 @@
 		UC000001000000000000001 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = UC100001000000000000001 /* UpdateChecker.swift */; };
 		XTBLD00000000000000002 /* DownloadSortClassificationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = XTREF00000000000000002 /* DownloadSortClassificationTests.swift */; };
 		WFTSTBLD000000000000001 /* WhereFromsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = WFTSTREF000000000000001 /* WhereFromsTests.swift */; };
+		MLTSTBLD000000000000001 /* MoveLogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = MLTSTREF000000000000001 /* MoveLogTests.swift */; };
+		SPTSTBLD000000000000001 /* SecretSpotterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = SPTSTREF000000000000001 /* SecretSpotterTests.swift */; };
 		FTTST200001BK000001 /* FinderTagCompositionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FTTST100001FR000001 /* FinderTagCompositionTests.swift */; };
 		ATOBKB00000000000000001 /* RoutinesOverhaulTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ATOBKF00000000000000001 /* RoutinesOverhaulTests.swift */; };
 		SPTKR200001BK000002 /* SortProgressTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = SPTKR100001FR000001 /* SortProgressTracker.swift */; };
@@ -103,6 +106,7 @@
 		DR100001000000000000001 /* DiagnosticsReporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsReporter.swift; sourceTree = "<group>"; };
 		DST10009900000000000001 /* DownloadSortServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadSortServices.swift; sourceTree = "<group>"; };
 		DNKBRG1000010000000001 /* DinkyBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DinkyBridge.swift; sourceTree = "<group>"; };
+		SLKBRG1000010000000001 /* SlinkyBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlinkyBridge.swift; sourceTree = "<group>"; };
 		NTEXP102000000000000001 /* NewTagExpiry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewTagExpiry.swift; sourceTree = "<group>"; };
 		BAC00100000000000000001 /* BinkyActivationPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinkyActivationPolicy.swift; sourceTree = "<group>"; };
 		BMBC0010000000000000001 /* BinkyMenuBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinkyMenuBarController.swift; sourceTree = "<group>"; };
@@ -153,6 +157,8 @@
 		XTPRD00000000000000001 /* BinkyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BinkyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		XTREF00000000000000002 /* DownloadSortClassificationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadSortClassificationTests.swift; sourceTree = "<group>"; };
 		WFTSTREF000000000000001 /* WhereFromsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhereFromsTests.swift; sourceTree = "<group>"; };
+		MLTSTREF000000000000001 /* MoveLogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoveLogTests.swift; sourceTree = "<group>"; };
+		SPTSTREF000000000000001 /* SecretSpotterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecretSpotterTests.swift; sourceTree = "<group>"; };
 		FTTST100001FR000001 /* FinderTagCompositionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinderTagCompositionTests.swift; sourceTree = "<group>"; };
 		ATOBKF00000000000000001 /* RoutinesOverhaulTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutinesOverhaulTests.swift; sourceTree = "<group>"; };
 		SPTKR100001FR000001 /* SortProgressTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortProgressTracker.swift; sourceTree = "<group>"; };
@@ -304,6 +310,7 @@
 				SRTVC10001FR000001 /* SortVoiceCopy.swift */,
 				DST10009900000000000001 /* DownloadSortServices.swift */,
 				DNKBRG1000010000000001 /* DinkyBridge.swift */,
+				SLKBRG1000010000000001 /* SlinkyBridge.swift */,
 				NTEXP102000000000000001 /* NewTagExpiry.swift */,
 				WR100001000000000000001 /* WatchRegistry.swift */,
 				GH100001000000000000001 /* GlobalHotkeyManager.swift */,
@@ -316,6 +323,8 @@
 			children = (
 				XTREF00000000000000002 /* DownloadSortClassificationTests.swift */,
 				WFTSTREF000000000000001 /* WhereFromsTests.swift */,
+				MLTSTREF000000000000001 /* MoveLogTests.swift */,
+				SPTSTREF000000000000001 /* SecretSpotterTests.swift */,
 				FTTST100001FR000001 /* FinderTagCompositionTests.swift */,
 				ATOBKF00000000000000001 /* RoutinesOverhaulTests.swift */,
 			);
@@ -476,6 +485,7 @@
 				PWR00001000000000000001 /* PendingWindowRequest.swift in Sources */,
 				DST00009900000000000001 /* DownloadSortServices.swift in Sources */,
 				DNKBLD1000010000000001 /* DinkyBridge.swift in Sources */,
+				SLKBLD1000010000000001 /* SlinkyBridge.swift in Sources */,
 				RVTRI00001BR000001 /* ReviewFolderTriageSheet.swift in Sources */,
 				SRTVC00001BR000001 /* SortVoiceCopy.swift in Sources */,
 				SPSH0020000000000000001 /* SortPreviewSheet.swift in Sources */,
@@ -500,6 +510,8 @@
 			files = (
 				XTBLD00000000000000002 /* DownloadSortClassificationTests.swift in Sources */,
 				WFTSTBLD000000000000001 /* WhereFromsTests.swift in Sources */,
+				MLTSTBLD000000000000001 /* MoveLogTests.swift in Sources */,
+				SPTSTBLD000000000000001 /* SecretSpotterTests.swift in Sources */,
 				FTTST200001BK000001 /* FinderTagCompositionTests.swift in Sources */,
 				ATOBKB00000000000000001 /* RoutinesOverhaulTests.swift in Sources */,
 			);

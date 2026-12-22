@@ -26,6 +26,11 @@ public struct SortSessionHistoryRecord: Codable, Identifiable, Sendable {
         self.batchSummaryData = batchSummaryData
     }
 
+    /// The stored sort, when this row has one.
+    public var sortOutcome: SortBatchOutcome? {
+        batchSummaryData.flatMap { try? JSONDecoder().decode(SortBatchOutcome.self, from: $0) }
+    }
+
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = try c.decode(UUID.self, forKey: .id)

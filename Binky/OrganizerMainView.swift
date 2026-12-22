@@ -1049,7 +1049,7 @@ struct OrganizerMainView: View {
     }
 
     private var showReviewBanner: Bool {
-        reviewFolderItemCount > 0 || (vm.lastSortOutcome?.reviewQueuedCount ?? 0) > 0
+        reviewFolderItemCount > 0
     }
 
     /// Match Dinky: show when an update is due, and keep the strip visible through download/install/failure
@@ -1074,11 +1074,9 @@ struct OrganizerMainView: View {
         return n
     }
 
+    /// What's in Review now, not what the last sort put there: it drops as files are filed or trashed.
     private var reviewBannerCount: Int64 {
-        max(
-            Int64(reviewFolderItemCount),
-            Int64(vm.lastSortOutcome?.reviewQueuedCount ?? 0)
-        )
+        Int64(reviewFolderItemCount)
     }
 
     private var reviewFolderItemCount: Int {
@@ -1109,7 +1107,7 @@ struct OrganizerMainView: View {
     }
 
     private func clearRecentActivity() {
-        prefs.sessionHistory = []
+        prefs.clearHistory()
         vm.lastSortOutcome = nil
         vm.pendingSortOutcome = nil
     }

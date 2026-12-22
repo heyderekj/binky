@@ -51,6 +51,14 @@ struct ReviewFolderTriageSheet: View {
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
+                            if let secret = item.secretKind {
+                                Label(secret.looksLikeLine, systemImage: "key")
+                                    .font(.caption)
+                                    .foregroundStyle(binkyTintColor)
+                                Text(String(localized: "Once it’s in Slinky, trash this copy.", comment: "Review row: advice on a recovery-codes or key file."))
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
                             if let suggestion = suggestions[item.url] {
                                 Label {
                                     Text(String(
@@ -65,6 +73,22 @@ struct ReviewFolderTriageSheet: View {
                                 .lineLimit(1)
                             }
                             HStack(spacing: 8) {
+                                if item.secretKind != nil {
+                                    if SlinkyBridge.isInstalled {
+                                        Button(String(localized: "Open in Slinky", comment: "Review triage: hand a recovery-codes or key file to Slinky.")) {
+                                            SlinkyBridge.open(item.url) { ok in
+                                                if !ok { NSSound.beep() }
+                                            }
+                                        }
+                                        .glassProminentButton()
+                                        .tint(binkyTintColor)
+                                        .controlSize(.small)
+                                    } else {
+                                        Link(String(localized: "Get Slinky ↗", comment: "Review triage: link when Slinky isn’t installed."), destination: SlinkyBridge.marketingURL)
+                                            .font(.caption)
+                                    }
+                                }
+
                                 if let suggestion = suggestions[item.url] {
                                     Button(String(
                                         localized: "Move to \((suggestion.destinationRelativePath as NSString).lastPathComponent)",
@@ -147,7 +171,13 @@ struct ReviewFolderTriageSheet: View {
         items = urls.compactMap { url -> ReviewTriageItem? in
             guard (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == false else { return nil }
             let host = WhereFromsReader.primaryOriginHost(forFileAt: url)
-            return ReviewTriageItem(id: UUID(), url: url, name: url.lastPathComponent, originHost: host)
+            return ReviewTriageItem(
+                id: UUID(),
+                url: url,
+                name: url.lastPathComponent,
+                originHost: host,
+                secretKind: prefs.sortHoldSecretsEnabled ? SecretSpotter.kind(of: url) : nil
+            )
         }
         .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
@@ -166,6 +196,7 @@ struct ReviewFolderTriageSheet: View {
         do {
             try FileManager.default.createDirectory(at: destDir, withIntermediateDirectories: true)
             try FileManager.default.moveItem(at: item.url, to: dest)
+            MoveLog.shared.append([MoveLog.Move(date: Date(), from: item.url.path, to: dest.path, host: item.originHost)])
             ReviewHabits.record(originHost: item.originHost, ext: item.url.pathExtension, destination: relativePath)
             reloadItems()
             refreshHabit()
@@ -177,6 +208,7 @@ struct ReviewFolderTriageSheet: View {
     private func trashItem(_ item: ReviewTriageItem) {
         do {
             try FileManager.default.trashItem(at: item.url, resultingItemURL: nil)
+            MoveLog.shared.append([MoveLog.Move(date: Date(), from: item.url.path, to: nil, host: item.originHost)])
             reloadItems()
         } catch {
             NSSound.beep()
@@ -191,7 +223,8 @@ struct ReviewFolderTriageSheet: View {
         let folders = await Task.detached {
             FileUnderstanding.relativeDirectoryPaths(under: root, maxDepth: 3, maxItems: 120)
         }.value
-        for item in items where suggestions[item.url] == nil {
+        // The model never reads a file that looks secret.
+        for item in items where suggestions[item.url] == nil && item.secretKind == nil {
             guard !Task.isCancelled else { return }
             if let suggestion = await FileUnderstanding.suggestDestination(
                 for: item.url,
@@ -277,6 +310,7 @@ struct ReviewFolderTriageSheet: View {
         let url: URL
         let name: String
         let originHost: String?
+        let secretKind: SecretKind?
     }
 }
 

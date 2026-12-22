@@ -123,7 +123,8 @@ public struct BinkyPrefsStore: Sendable {
             slowMode: defaults.object(forKey: "sort.slowModeEnabled") as? Bool ?? false,
             sortMoveLooseFoldersEnabled: defaults.object(forKey: "sort.moveLooseFolders.enabled") as? Bool ?? false,
             sortLooseFoldersDestinationRelative: defaults.string(forKey: "sort.moveLooseFolders.relativePath") ?? "",
-            sortSmartDocumentNamesEnabled: defaults.object(forKey: "sort.smartDocumentNames") as? Bool ?? false
+            sortSmartDocumentNamesEnabled: defaults.object(forKey: "sort.smartDocumentNames") as? Bool ?? false,
+            sortHoldSecretsEnabled: defaults.object(forKey: "sort.holdSecrets") as? Bool ?? true
         )
     }
 
@@ -156,6 +157,7 @@ public struct BinkyPrefsStore: Sendable {
         )
 
         var history = loadSessionHistory()
+        MoveLog.shared.record(outcome, earlier: history.compactMap(\.sortOutcome))
         history.insert(record, at: 0)
         history = Array(history.prefix(50))
         guard let blob = try? JSONEncoder().encode(history) else { return }

@@ -256,6 +256,9 @@ final class BinkyPreferences: ObservableObject {
     /// Heuristic receipt / invoice detection for PDFs and images (routes to Receipts when enabled).
     @AppStorage("sort.detectReceipts") var sortDetectReceiptsEnabled: Bool = false
 
+    /// Recovery codes and private keys wait in Review instead of getting filed (see ``SecretSpotter``).
+    @AppStorage("sort.holdSecrets") var sortHoldSecretsEnabled: Bool = true
+
     /// Most recent sort: rows that were “already had” (skipped duplicate or moved to Duplicates). For Settings summary only.
     @AppStorage("sort.lastRunAlreadyHadCount") var lastSortAlreadyHadCount: Int = 0
 
@@ -512,7 +515,8 @@ extension BinkyPreferences {
             slowMode: sortSlowModeEnabled,
             sortMoveLooseFoldersEnabled: sortMoveLooseFoldersEnabled,
             sortLooseFoldersDestinationRelative: sortLooseFoldersDestinationRelative,
-            sortSmartDocumentNamesEnabled: sortSmartDocumentNamesEnabled
+            sortSmartDocumentNamesEnabled: sortSmartDocumentNamesEnabled,
+            sortHoldSecretsEnabled: sortHoldSecretsEnabled
         )
     }
 
@@ -568,6 +572,12 @@ extension BinkyPreferences {
         )
     }
 
+    /// Clears the list of sorts and the longer record of where files went.
+    func clearHistory() {
+        sessionHistory = []
+        MoveLog.shared.clear()
+    }
+
     func appendSortOutcomeRecord(_ outcome: SortBatchOutcome) {
         guard let data = try? JSONEncoder().encode(outcome) else {
             prefsLog.error("Failed to encode SortBatchOutcome id=\(outcome.id.uuidString, privacy: .public)")
@@ -592,6 +602,7 @@ extension BinkyPreferences {
         )
 
         var hist = sessionHistory
+        MoveLog.shared.record(outcome, earlier: hist.compactMap(\.sortOutcome))
         hist.insert(record, at: 0)
         sessionHistory = Array(hist.prefix(50))
     }

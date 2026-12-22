@@ -16,8 +16,8 @@ concurrency:
 
 jobs:
   macos:
-    # macOS 26 + Xcode 26 (e.g. SwiftUI `.glassEffect()`); macos-15 images only ship Xcode 16.x.
-    runs-on: macos-26
+    # Xcode 27: the on-device model code uses the macOS 27 SDK. macos-26 images only ship Xcode 26.x.
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v5
       - name: Build and test
@@ -25,6 +25,7 @@ jobs:
           set -eo pipefail
           for attempt in 1 2 3; do
             # `if cmd; then` so a failing xcodebuild does not trip `set -e` before we read $?.
+            # Read it in `else`: after `fi`, $? is 0 when no branch ran, and a failed build passes.
             # (A bare `xcodebuild … && break` exits the whole step on failure and skips the retry.)
             if xcodebuild \
               -project Binky.xcodeproj \
@@ -36,8 +37,9 @@ jobs:
               test
             then
               break
+            else
+              status=$?
             fi
-            status=$?
             if [ "$status" -ne 65 ] || [ "$attempt" -eq 3 ]; then
               exit "$status"
             fi

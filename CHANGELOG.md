@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added — recovery codes and “Where did it go?”
+
+- **Recovery codes and private keys wait in Review** instead of getting filed under Documents: recovery and backup code files (`github-recovery-codes.txt` and friends), `.p8`, `.pem` and `.key` private keys, and Google service-account JSON. Review and the sort summary say what each one looks like and offer **Open in Slinky**. Nothing is sent on its own, a rule you wrote still wins, and Apple Intelligence never reads these files. Turn it off in Settings under **Smart sorting**. `.env` files are sorted as before.
+- **Where did it go?** in History: search every file Binky moved by old name, new name, folder or site, see where it is now, and show it in Finder. It follows files through Review moves, undo, stale-file archiving and the Trash, and remembers the last 5,000 moves instead of 50 sorts. Names and places only; **Clear** empties it.
+- **Review count** drops as you file or trash things, instead of holding at what the last sort put there.
+
 ### Added — macOS 27 and Apple Intelligence
 
 - **Review toolbar badge** no longer clipped by Liquid Glass (system badge on macOS 26+). Settings back/forward share one glass capsule.

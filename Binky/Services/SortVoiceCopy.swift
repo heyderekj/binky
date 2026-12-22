@@ -74,6 +74,7 @@ extension SortBatchEntry {
         }
 
         if category == .review {
+            if let secretKind { return secretKind.looksLikeLine }
             if let host = originHost, !host.isEmpty {
                 return String.localizedStringWithFormat(
                     String(localized: "Needs a look · from %@.", comment: "Voice: review + host."),
