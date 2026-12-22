@@ -25,7 +25,8 @@ A native macOS sorter that follows your rules — no cloud, no guessing. **Quick
 - **Menu bar** — on macOS 27 the pacifier icon opens a glass panel: status, progress, Sort Now, pause watching, Review count
 - **Daily & weekly digest** — optional notifications; weekly share card (PNG) from session history
 - **Review folder** — ambiguous types land here first
-- **History** — batch summaries; undo where possible
+- **Secrets wait in Review** — recovery codes and private keys are held back instead of filed under Documents, with a button to open them in [Slinky](https://slinkyfiles.com)
+- **History** — batch summaries; undo where possible; **Where did it go?** finds any file Binky moved by old name, new name, folder or site
 
 ## Install
 

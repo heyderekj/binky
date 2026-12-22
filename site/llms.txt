@@ -21,7 +21,8 @@
 - **Siri, Spotlight & Shortcuts** — Sort Files, Sort Now (per routine), Undo Last Sort (asks first), Check Review, Tidy Review
 - **Menu bar** — optional menu bar mode; on macOS 27 the pacifier icon opens a glass panel with status, live progress, Sort Now, pause watching, and the Review count
 - **CLI (`binky`)** — same Organizer prefs/rules from Terminal (`docs/local-cli.md`); flock + `--json`; build via `swift build` in `BinkyCore`
-- **History** — reveals and undo moves when the OS cooperates
+- **Recovery codes and private keys** — held in Review instead of filed under Documents (recovery/backup code text files, `.p8`/`.pem`/`.key` private keys, Google service-account JSON); **Open in Slinky** ([slinkyfiles.com](https://slinkyfiles.com)) on click only; a rule still wins; can be turned off in Settings; `.env` files are sorted as usual
+- **History** — reveals and undo moves when the OS cooperates; **Where did it go?** searches the last 5,000 moves by old name, new name, folder or site (names and places only, kept on the Mac)
 
 ## Licensing (planned 2.0)
 

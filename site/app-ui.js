@@ -344,10 +344,38 @@
     if (dismiss && habit) dismiss.addEventListener('click', function () { habit.hidden = true; });
   }
 
+  /* ---------- History: "Where did it go?" Every word has to match, as in the app ---------- */
+  function findDemo(scene) {
+    var input = $('[data-find-input]', scene);
+    var clear = $('[data-find-clear]', scene);
+    var list = $('[data-find-list]', scene);
+    var none = $('[data-find-none]', scene);
+    var log = $('[data-find-log]', scene); // no search yet: the list of sorts
+    var rows = $$('[data-find-row]', list);
+    function search() {
+      var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      var hits = 0;
+      rows.forEach(function (row) {
+        var hit = words.every(function (w) { return row.dataset.find.indexOf(w) >= 0; });
+        row.hidden = !hit;
+        if (hit) hits++;
+      });
+      log.hidden = !!words.length;
+      list.hidden = !words.length || !hits;
+      none.hidden = !!hits;
+      clear.hidden = !input.value;
+      list.scrollTop = 0;
+    }
+    input.addEventListener('input', search);
+    clear.addEventListener('click', function () { input.value = ''; search(); input.focus({ preventScroll: true }); });
+    search();
+  }
+
   function init() {
     $$('[data-bk-sort]').forEach(sortDemo);
     $$('[data-bk-routines]').forEach(routinesDemo);
     $$('[data-bk-triage]').forEach(triageDemo);
+    $$('[data-bk-find]').forEach(findDemo);
     $$('[data-bk-watch]').forEach(watchDemo);
     $$('[data-guided]').forEach(guided);
   }
