@@ -13,8 +13,8 @@
 # What it does:
 #   1. Bumps MARKETING_VERSION + CURRENT_PROJECT_VERSION in the Xcode project
 #   2. Updates only explicit version copy/download tokens on site pages
-#   3. Builds the Release scheme and signs it with our Apple team (the in-app updater requires it)
-#   4. Creates the DMG (+ zip for in-app updater), then updates Casks/binky.rb (version + sha256 of the zip) for Homebrew
+#   3. Builds the Release scheme
+#   4. Creates the DMG (+ zip for in-app updater, signed with the update key), then updates Casks/binky.rb (version + sha256 of the zip) for Homebrew
 #   5. Commits, tags, pushes, and publishes the GitHub release
 #
 # Release notes: if a previous `v*` tag exists, notes use `git log $PREV_GIT_TAG..HEAD` (subjects
@@ -96,6 +96,7 @@ if [ "$BUMP_ONLY" = false ]; then
   fi
   command -v create-dmg >/dev/null || { echo "✗ create-dmg missing: brew install create-dmg"; exit 1; }
   gh auth status >/dev/null 2>&1 || { echo "✗ gh isn't signed in: gh auth login"; exit 1; }
+  swift -suppress-warnings tools/update-key.swift check
 
   # Strings added since the last release with no translation in some locale. A warning only:
   # fill them with tools/fill_xcstrings_translations.py (or by hand) if they show up in the UI.
@@ -213,18 +214,6 @@ xcodebuild -project Binky.xcodeproj \
   clean build \
   | grep -E "error:|BUILD (SUCCEEDED|FAILED)"
 
-APP="build/Build/Products/Release/Binky.app"
-
-# Sign with the Apple team that installed copies trust. The in-app updater refuses anything else, so a
-# release that fails here must not ship. The rule is read from the app's own source, so they can't drift.
-SIGN_IDENTITY="${SIGN_IDENTITY:-1C79F5AFAA48ECA90E05A0A01B15E715BF1BBDEB}"
-UPDATE_RULE=$(sed -n 's/^ *#"\(identifier .*\)"#$/\1/p' Binky/Services/UpdateSignature.swift)
-[ -n "$UPDATE_RULE" ] || { echo "✗ Couldn't read the signing rule from UpdateSignature.swift"; exit 1; }
-echo "→ Signing Binky.app…"
-codesign --force --sign "$SIGN_IDENTITY" --entitlements Binky/Binky.entitlements --timestamp=none "$APP"
-codesign --verify --strict --all-architectures -R="$UPDATE_RULE" "$APP" \
-  || { echo "✗ Binky.app doesn't meet the updater's signing rule"; exit 1; }
-
 # ── 4. Create DMG ─────────────────────────────────────────────────────────────
 
 echo "→ Creating Binky-$VERSION.dmg…"
@@ -247,6 +236,10 @@ rm -f "Binky-$VERSION.zip"
 ditto -c -k --sequesterRsrc --keepParent \
   "build/Build/Products/Release/Binky.app" \
   "Binky-$VERSION.zip"
+
+# The in-app updater only installs a zip with this signature. macOS asks before the key is used.
+echo "→ Signing Binky-$VERSION.zip with the update key…"
+swift -suppress-warnings tools/update-key.swift sign "Binky-$VERSION.zip"
 
 CASK_SHASUM=$(shasum -a 256 "Binky-$VERSION.zip" | awk '{print $1}')
 echo "→ Updating Casks/binky.rb (version $VERSION, sha256)…"
@@ -332,6 +325,7 @@ NOTES_FILE=$(mktemp)
 gh release create "v$VERSION" \
   "Binky-$VERSION.dmg" \
   "Binky-$VERSION.zip" \
+  "Binky-$VERSION.zip.sig" \
   --title "Binky $VERSION" \
   --notes-file "$NOTES_FILE" \
   --verify-tag
