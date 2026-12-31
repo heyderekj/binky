@@ -13,7 +13,7 @@
 # What it does:
 #   1. Bumps MARKETING_VERSION + CURRENT_PROJECT_VERSION in the Xcode project
 #   2. Updates only explicit version copy/download tokens on site pages
-#   3. Builds the Release scheme
+#   3. Builds the Release scheme and signs it with our Apple team (the in-app updater requires it)
 #   4. Creates the DMG (+ zip for in-app updater), then updates Casks/binky.rb (version + sha256 of the zip) for Homebrew
 #   5. Commits, tags, pushes, and publishes the GitHub release
 #
@@ -212,6 +212,18 @@ xcodebuild -project Binky.xcodeproj \
   -derivedDataPath build \
   clean build \
   | grep -E "error:|BUILD (SUCCEEDED|FAILED)"
+
+APP="build/Build/Products/Release/Binky.app"
+
+# Sign with the Apple team that installed copies trust. The in-app updater refuses anything else, so a
+# release that fails here must not ship. The rule is read from the app's own source, so they can't drift.
+SIGN_IDENTITY="${SIGN_IDENTITY:-1C79F5AFAA48ECA90E05A0A01B15E715BF1BBDEB}"
+UPDATE_RULE=$(sed -n 's/^ *#"\(identifier .*\)"#$/\1/p' Binky/Services/UpdateSignature.swift)
+[ -n "$UPDATE_RULE" ] || { echo "✗ Couldn't read the signing rule from UpdateSignature.swift"; exit 1; }
+echo "→ Signing Binky.app…"
+codesign --force --sign "$SIGN_IDENTITY" --entitlements Binky/Binky.entitlements --timestamp=none "$APP"
+codesign --verify --strict --all-architectures -R="$UPDATE_RULE" "$APP" \
+  || { echo "✗ Binky.app doesn't meet the updater's signing rule"; exit 1; }
 
 # ── 4. Create DMG ─────────────────────────────────────────────────────────────
 

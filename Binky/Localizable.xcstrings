@@ -46407,6 +46407,83 @@
         }
       }
     },
+    "The download isn’t signed by Binky’s developer, so it wasn’t installed.": {
+        "comment": "In-app updater error: signature check failed.",
+        "localizations": {
+            "de": {
+                "stringUnit": {
+                    "state": "translated",
+                    "value": "Der Download ist nicht vom Entwickler von Binky signiert und wurde deshalb nicht installiert."
+                }
+            },
+            "es": {
+                "stringUnit": {
+                    "state": "translated",
+                    "value": "La descarga no está firmada por el desarrollador de Binky, así que no se instaló."
+                }
+            },
+            "fr": {
+                "stringUnit": {
+                    "state": "translated",
+                    "value": "Le téléchargement n’est pas signé par le développeur de Binky, il n’a donc pas été installé."
+                }
+            },
+            "it": {
+                "stringUnit": {
+                    "state": "translated",
+                    "value": "Il download non è firmato dallo sviluppatore di Binky, quindi non è stato installato."
+                }
+            },
+            "ja": {
+                "stringUnit": {
+                    "state": "translated",
+                    "value": "ダウンロードしたファイルに Binky の開発元の署名がないため、インストールしませんでした。"
+                }
+            },
+            "ko": {
+                "stringUnit": {
+                    "state": "translated",
+                    "value": "다운로드한 파일에 Binky 개발자의 서명이 없어서 설치하지 않았어요."
+                }
+            },
+            "nl": {
+                "stringUnit": {
+                    "state": "translated",
+                    "value": "De download is niet ondertekend door de ontwikkelaar van Binky en is daarom niet geïnstalleerd."
+                }
+            },
+            "pt-BR": {
+                "stringUnit": {
+                    "state": "translated",
+                    "value": "O download não está assinado pelo desenvolvedor do Binky, então não foi instalado."
+                }
+            },
+            "ru": {
+                "stringUnit": {
+                    "state": "translated",
+                    "value": "Загрузка не подписана разработчиком Binky, поэтому она не установлена."
+                }
+            },
+            "tr": {
+                "stringUnit": {
+                    "state": "translated",
+                    "value": "İndirilen dosya Binky geliştiricisi tarafından imzalanmadığı için yüklenmedi."
+                }
+            },
+            "zh-Hans": {
+                "stringUnit": {
+                    "state": "translated",
+                    "value": "下载内容没有 Binky 开发者的签名，因此未安装。"
+                }
+            },
+            "zh-Hant": {
+                "stringUnit": {
+                    "state": "translated",
+                    "value": "下載內容沒有 Binky 開發者的簽章，因此未安裝。"
+                }
+            }
+        }
+    },
     "The update didn’t contain Binky.app.": {
       "comment": "In-app updater error.",
       "localizations": {

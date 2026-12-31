@@ -47,6 +47,7 @@ Binky is a single native binary with no bundled helper tools. Keep it that way. 
 ## Releasing
 
 - `./release.sh minor` (or `patch` / `major` / `1.6.0`) from an up-to-date `main`. It bumps the version, updates the site's version lines and `site/ask.json`, builds a universal (Apple Silicon + Intel) app, makes the DMG + zip, updates `Casks/binky.rb`, then commits, tags, pushes and publishes the GitHub release. `--bump-only` stops after the version and site edits.
+- `release.sh` signs the app with our Apple team, and the in-app updater only installs an app signed by that team (`Binky/Services/UpdateSignature.swift`). If the certificate is renewed, update `SIGN_IDENTITY`. If the team ID changes, ship a release that accepts both teams before switching.
 - The site deploys from `main` (Cloudflare Pages), so copy for an unreleased change goes live as soon as it merges. Merge site copy with or after the release.
 - The Homebrew cask is read straight from `main` of this repo (`brew tap heyderekj/binky https://github.com/heyderekj/binky`), so cask fixes reach users on merge, without a release.
 - New UI strings: `xcodebuild -exportLocalizations -project Binky.xcodeproj -localizationPath /tmp/loc -exportLanguage en`, then `python3 tools/fill_xcstrings_translations.py` fills only the missing locales. `release.sh` warns about untranslated strings added since the last tag.
