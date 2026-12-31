@@ -15,6 +15,7 @@ BinkyCore/.swiftpm/
 # Release archives — host on GitHub Releases, not in the repo
 Dinky-*.zip
 Binky-*.zip
+Binky-*.zip.sig
 
 # Local Netlify folder
 .netlify

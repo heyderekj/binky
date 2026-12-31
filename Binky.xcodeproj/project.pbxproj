@@ -59,6 +59,8 @@
 		SSR000001000000000000001 /* SummaryStatRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = SSR100001000000000000001 /* SummaryStatRow.swift */; };
 		UB000001000000000000001 /* UpdateBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = UB100001000000000000001 /* UpdateBanner.swift */; };
 		UC000001000000000000001 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = UC100001000000000000001 /* UpdateChecker.swift */; };
+		UPDSIGBLD00000000000001 /* UpdateSignature.swift in Sources */ = {isa = PBXBuildFile; fileRef = UPDSIGREF00000000000001 /* UpdateSignature.swift */; };
+		UPDSIGTBD00000000000001 /* UpdateSignatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = UPDSIGTRF00000000000001 /* UpdateSignatureTests.swift */; };
 		XTBLD00000000000000002 /* DownloadSortClassificationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = XTREF00000000000000002 /* DownloadSortClassificationTests.swift */; };
 		WFTSTBLD000000000000001 /* WhereFromsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = WFTSTREF000000000000001 /* WhereFromsTests.swift */; };
 		MLTSTBLD000000000000001 /* MoveLogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = MLTSTREF000000000000001 /* MoveLogTests.swift */; };
@@ -153,6 +155,8 @@
 		SSR100001000000000000001 /* SummaryStatRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryStatRow.swift; sourceTree = "<group>"; };
 		UB100001000000000000001 /* UpdateBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateBanner.swift; sourceTree = "<group>"; };
 		UC100001000000000000001 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
+		UPDSIGREF00000000000001 /* UpdateSignature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateSignature.swift; sourceTree = "<group>"; };
+		UPDSIGTRF00000000000001 /* UpdateSignatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateSignatureTests.swift; sourceTree = "<group>"; };
 		WR100001000000000000001 /* WatchRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRegistry.swift; sourceTree = "<group>"; };
 		XTPRD00000000000000001 /* BinkyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BinkyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		XTREF00000000000000002 /* DownloadSortClassificationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadSortClassificationTests.swift; sourceTree = "<group>"; };
@@ -303,6 +307,7 @@
 				SPTKR100001FR000001 /* SortProgressTracker.swift */,
 				PWR10001000000000000001 /* PendingWindowRequest.swift */,
 				UC100001000000000000001 /* UpdateChecker.swift */,
+				UPDSIGREF00000000000001 /* UpdateSignature.swift */,
 				LL100001000000000000001 /* LaunchAtLoginManager.swift */,
 				BAC00100000000000000001 /* BinkyActivationPolicy.swift */,
 				BMBC0010000000000000001 /* BinkyMenuBarController.swift */,
@@ -325,6 +330,7 @@
 				WFTSTREF000000000000001 /* WhereFromsTests.swift */,
 				MLTSTREF000000000000001 /* MoveLogTests.swift */,
 				SPTSTREF000000000000001 /* SecretSpotterTests.swift */,
+				UPDSIGTRF00000000000001 /* UpdateSignatureTests.swift */,
 				FTTST100001FR000001 /* FinderTagCompositionTests.swift */,
 				ATOBKF00000000000000001 /* RoutinesOverhaulTests.swift */,
 			);
@@ -472,6 +478,7 @@
 				CURS200001BK000002 /* CurrentlySortingSheet.swift in Sources */,
 				SC000001000000000000001 /* SettingsChrome.swift in Sources */,
 				UC000001000000000000001 /* UpdateChecker.swift in Sources */,
+				UPDSIGBLD00000000000001 /* UpdateSignature.swift in Sources */,
 				UB000001000000000000001 /* UpdateBanner.swift in Sources */,
 				RB000001000000000000001 /* ReviewPromptBanner.swift in Sources */,
 				MP000001000000000000001 /* MenuBarPanelView.swift in Sources */,
@@ -512,6 +519,7 @@
 				WFTSTBLD000000000000001 /* WhereFromsTests.swift in Sources */,
 				MLTSTBLD000000000000001 /* MoveLogTests.swift in Sources */,
 				SPTSTBLD000000000000001 /* SecretSpotterTests.swift in Sources */,
+				UPDSIGTBD00000000000001 /* UpdateSignatureTests.swift in Sources */,
 				FTTST200001BK000001 /* FinderTagCompositionTests.swift in Sources */,
 				ATOBKB00000000000000001 /* RoutinesOverhaulTests.swift in Sources */,
 			);

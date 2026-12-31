@@ -14,7 +14,7 @@
 #   1. Bumps MARKETING_VERSION + CURRENT_PROJECT_VERSION in the Xcode project
 #   2. Updates only explicit version copy/download tokens on site pages
 #   3. Builds the Release scheme
-#   4. Creates the DMG (+ zip for in-app updater), then updates Casks/binky.rb (version + sha256 of the zip) for Homebrew
+#   4. Creates the DMG (+ zip for in-app updater, signed with the update key), then updates Casks/binky.rb (version + sha256 of the zip) for Homebrew
 #   5. Commits, tags, pushes, and publishes the GitHub release
 #
 # Release notes: if a previous `v*` tag exists, notes use `git log $PREV_GIT_TAG..HEAD` (subjects
@@ -96,6 +96,7 @@ if [ "$BUMP_ONLY" = false ]; then
   fi
   command -v create-dmg >/dev/null || { echo "✗ create-dmg missing: brew install create-dmg"; exit 1; }
   gh auth status >/dev/null 2>&1 || { echo "✗ gh isn't signed in: gh auth login"; exit 1; }
+  swift -suppress-warnings tools/update-key.swift check
 
   # Strings added since the last release with no translation in some locale. A warning only:
   # fill them with tools/fill_xcstrings_translations.py (or by hand) if they show up in the UI.
@@ -236,6 +237,10 @@ ditto -c -k --sequesterRsrc --keepParent \
   "build/Build/Products/Release/Binky.app" \
   "Binky-$VERSION.zip"
 
+# The in-app updater only installs a zip with this signature. macOS asks before the key is used.
+echo "→ Signing Binky-$VERSION.zip with the update key…"
+swift -suppress-warnings tools/update-key.swift sign "Binky-$VERSION.zip"
+
 CASK_SHASUM=$(shasum -a 256 "Binky-$VERSION.zip" | awk '{print $1}')
 echo "→ Updating Casks/binky.rb (version $VERSION, sha256)…"
 sed -i '' "s/version \".*\"/version \"$VERSION\"/" Casks/binky.rb
@@ -320,6 +325,7 @@ NOTES_FILE=$(mktemp)
 gh release create "v$VERSION" \
   "Binky-$VERSION.dmg" \
   "Binky-$VERSION.zip" \
+  "Binky-$VERSION.zip.sig" \
   --title "Binky $VERSION" \
   --notes-file "$NOTES_FILE" \
   --verify-tag
